@@ -13,13 +13,15 @@
 | iOS | `极光Aurora_可运行_iOS_PWA.zip` | 解压 `Web内核/index.html`，浏览器打开或添加到主屏幕 |
 | 鸿蒙 | `极光Aurora_可运行_鸿蒙_PWA.zip` | 解压 `Web内核/index.html`，浏览器打开或添加到主屏幕 |
 
-## Release 附件（全部可运行，无源码）
+## Release 附件（v1.0.8.2，共 14 个，全部可运行，无源码）
 
-- Windows：`极光Aurora_免安装_Windows.zip`
-- Linux：`极光Aurora`（单文件 ELF）、`极光Aurora_免安装_Linux.zip`
-- macOS：`极光Aurora_macOS_arm64_单文件`、`极光Aurora_macOS_x64_单文件`、`极光Aurora_免安装_macOS.zip`
-- Android：`极光Aurora_免安装_Android.zip`
-- iOS / 鸿蒙：对应 PWA 可运行包
+| 平台 | 附件 |
+|---|---|
+| Windows | `Aurora_1.0.8.2_Windows_setup.exe`、`Aurora_1.0.8.2_Windows_portable.zip` |
+| Linux | `Aurora_1.0.8.2_Linux_x64.deb`、`Aurora_1.0.8.2_Linux_x64.bin`（单文件 ELF）、`Aurora_1.0.8.2_Linux_portable.zip` |
+| macOS | `Aurora_1.0.8.2_macOS_arm64_app.zip`、`Aurora_1.0.8.2_macOS_x64_app.zip`、`Aurora_1.0.8.2_macOS_arm64_single.bin`、`Aurora_1.0.8.2_macOS_x64_single.bin`、`Aurora_1.0.8.2_macOS_portable.zip` |
+| Android | `Aurora_1.0.8.2_Android_setup.apk`、`Aurora_1.0.8.2_Android_portable.zip` |
+| iOS / 鸿蒙 | `Aurora_1.0.8.2_iOS_PWA.zip`、`Aurora_1.0.8.2_HarmonyOS_PWA.zip` |
 
 ## 版本要点
 
