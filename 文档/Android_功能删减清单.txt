@@ -1,0 +1,137 @@
+=== 极光 Aurora 跨平台功能删减清单 · Android ===
+版本：1.0.8.2 · 五个一级入口（总览 / 工具箱 / 软件与插件 / 外观与动效 / 能力自检）
+合规边界：用户态、本机、离线、用户主动触发；不注入、不提权、不反检测、不静默监控。
+
+【本端保留】
+  工具箱内全部本地工具（算法与数据表单位换算均可执行）、软件与插件官网导航（含使用感受与网址清单导出）、
+  四文档与正当用途声明、界面动效（可一键关闭）、加载画圈与缓冲、激活与授权、本地搜索。
+  Win11 启动画圈 + 五级缓冲状态机、动效档位 0/1/2、本地搜索与网址清单导出、
+  全端统一授权校验（与 Windows 版同一把 ECDSA P-256 公钥：原 WPS1. 激活码与 DEV1. 开发者令牌通用，仅内置公钥）。
+
+【本端已移除 16 项 Windows 功能及原因】
+  01. Win32 注册表读写与自启动项 —— 依赖 Windows Registry API，非 Windows 无此机制
+  02. WMI / 系统服务与进程管理 —— 依赖 Windows WMI / SCM，跨平台不可用
+  03. Win32 托盘图标与全局热键 Hook —— 依赖 user32 Shell_NotifyIcon / RegisterHotKey
+  04. ForceTopmost 全局置顶与桌面覆盖层 —— 依赖 Win32 置顶/Z 序，移动端与安全沙箱禁止常驻覆盖
+  05. GDI+ 屏幕录制 / BitBlt 抓屏 —— 依赖 GDI32，其他系统 API 不同且涉及隐私授权
+  06. SendInput 宏引擎与全局模拟按键 —— 依赖 Win32 输入注入，其他平台沙箱不允许
+  07. Windows 中文输入法 TSF 切换 —— 依赖 Windows Text Services Framework
+  08. Inno Setup .exe 安装包与 x86 单文件分发 —— Windows 专属安装格式，各端改用原生包格式
+  09. EXE 自更新与 Windows ISO 预装命令生成 —— 依赖 Windows 可执行与 Hyper-V/VMware/dism 环境
+  10. Win11 系统级启动画圈浮层 —— 改为应用内 Fluent 画圈 + 五级缓冲，功能等价、不依赖系统组件
+  11. 任意本地磁盘路径读写与批量重命名 —— 移动端仅允许应用沙箱目录与系统选择器
+  12. 本地 .exe/.bat/.ps1 脚本执行 —— 移动系统禁止执行桌面可执行文件
+  13. 多开器 / 后台常驻监控 / 准星全局覆盖 —— 依赖多窗口桌面与全局覆盖权限
+  14. 虚拟机 ISO 预装指引（VMware/VirtualBox/Hyper-V） —— 移动设备无桌面虚拟化环境
+  15. 桌面级四件套（.exe 安装包 + .ps1 编译脚本） —— 改用本平台原生构建脚本与安装包
+  16. 外部官网一键拉起浏览器（部分受限） —— 移动端改用系统浏览器/内嵌 WebView，由用户主动点击
+
+【构建真实现状】
+  已真编译并签名：cn.aurora.aurora-Signed.apk（arm64，48MB，Android API 37 / min 24，零危险权限）。
+  可直接安装到 Android 8.0+ 设备；包名 cn.aurora.aurora，debug 签名，正式发布请替换发布 keystore。
+
+【内置浏览器（W74 升级）】
+  顶栏「网页浏览」内嵌平台原生 WebView 多标签浏览器（Avalonia.Controls.WebView）：地址栏、前进/后退/刷新/停止/主页、书签、本机历史、无痕模式、页内查找、本机文件打开。
+  Windows=WebView2(Chromium)、macOS=WKWebView、Linux=WebKitGTK、Android=Android WebView；iOS/鸿蒙可运行 Web/PWA 版亦提供多标签浏览器。
+  书签与历史仅存本机，不预加载网页、不上传、不收集个人信息。
+
+【W89 · 跨平台同步】
+  · 网页浏览页左侧栏加入「另存中心」速达入口，并支持自定义快捷入口（内置页面/网址，增删、
+    改名、排序、导出 JSON、恢复默认，localStorage 持久化）；原五入口与顶部两按钮版式不变。
+  · 浏览器沙箱无法执行 Windows 原生参数化 PDF / 整页高清截图 / 压缩包条目提取，
+    这些能力继续由 Windows 原生版提供，界面中如实标注。
+
+【W90 · 跨平台同步】
+  · Windows 原生版在原主界面左侧栏归位「文档另存」与「另存中心」并开放自定义；
+    Web/PWA 沙箱无自动监控与版本时光机内核，不伪造该入口，仅保留网页/文件另存中心。
+
+【W91 · 跨平台同步】
+  · Windows 原生版大幅扩展文件宇宙解析范围，并支持命令行 / 「打开方式」直接打开任意本机文件；
+    Web/PWA 运行于浏览器沙箱，仅提供文本 / CSV / JSON / Markdown / 图片 / 压缩包等安全子集，
+    不伪造 OLE2、原生可执行与本地二进制元信息解析能力。
+
+【W94→W95 · 六端同源整合说明】
+  · 主界面 AuroraBrowserShell.html 与 Windows 原版逐字节一致：左侧栏含「快捷操作」（关机/重启/注销/锁屏/睡眠/取消关机，图形按钮免命令行）、
+    独立「设置」入口与「是否打开悬浮球」开关、Tinect 个人 AI 记忆助手（由 tinect-mvp 改造为纯本机内嵌，无需 Flask/SQLite），
+    以及参照录屏做出的全部应用一键直达（闹钟、鼠标与点击、悬浮条/悬浮球、系统设置、系统、文件、窗口、进程、
+    打字、AI 聊天、资源、应用设置、扩展、另存中心、文档另存），顶层五入口与原图标不变。
+  · 六端共享同一套 431 类纯只读文件宇宙解析内核（Src/FileHub/AuroraFileHub*.cs）与同源本机闹钟
+    AuroraCrossAlarms.cs（alarms.json 持久化 + 1 秒计时 + 增删/暂停/稍后提醒）。
+  · 合规边界：用户态、本机、离线、用户主动触发；不执行被打开的文件、不注入、不提权、不静默监控。
+  · 统一「通知中心」：左侧栏通知页签与速达入口（未读角标），汇总闹钟、Tinect 日程、另存与宿主事件，支持全部/未读、单条删除、全部已读、清空、测试通知与系统通知授权；仅本机保存最近 100 条。
+
+【W96 · 课件高保真引擎升级】
+  · 新增 AuroraEcwPptx.cs 本机原生高保真引擎：ECW / ENBX 课件一键转换为「可编辑 PPTX」，完整映射
+    presentation / slide / layout / master / theme、形状 / 组合 / 连线 / 图片裁剪 / 表格 / 视频 / 备注，
+    以及字体、字号、颜色、渐变、阴影、项目符号、上下标与 OPC 关系 / 内容类型；保留原课件可编辑性。
+  · 「格式工（ecw/enbx → pptx）」与命令行 `--convert <课件> pptx` 均优先走内置原生引擎，PowerShell 桥接仅作回退。
+  · 文件宇宙 ECW/ENBX 预览升级为真实课件摘要（页数、资源数、视频数、逐页文字）；纯本机只读，不执行、不联网、不修改原课件。
+  · 六端共享同一份 AuroraEcwPptx.cs 源码，Windows / Linux / macOS / Android / iOS / 鸿蒙同源。
+
+【W97 · 权限管理 + 纯净另存 + 去空壳功能体检】
+  · 新增 AuroraAclFix.cs（Windows 原生 ACL 内核）与 AuroraCrossAcl.cs（Linux / macOS / Android POSIX 内核）：
+    左侧栏新增「权限管理」入口，直接显示「哪个用户 / 组 拥有 哪个文件或文件夹 的哪些权限」
+    （允许 / 拒绝 / 继承来源 / 作用范围 / 所有者 / 实际有效权限），支持获取所有权、清除残留拒绝、
+    恢复父级继承、按账户与级别授权或拒绝、取消只读属性、ACL 修改前自动备份与一键还原，
+    以及「软件打不开一键诊断与修复」；保护 Windows / System32 / 驱动器根等系统核心路径，
+    所有修改均二次确认、不提权、不绕过 UAC、不改文件内容。
+  · 文档另存 / 另存中心「纯净守护」：默认另存目录改为「文档\极光Aurora另存」（不再与下载目录里其他软件的文件混放）；
+    另存写出与自动备份均硬拦截 Program Files、软件安装 / 缓存目录；自动备份默认开启纯净模式，
+    只扫描用户自己的文档目录，实时统计已拦截第三方软件文件次数；界面可切换纯净模式并直达权限管理。
+  · 新增「功能体检 · 零空壳」：后端下发真实已实现命令清单与内核指标，前端逐项核对主界面全部入口，
+    主界面交互入口空壳数 0；跨平台如实标注 Windows 原生专属项与本端 POSIX 能力，不伪造按钮。
+
+【W98 · 兼容层运行时编排（运行本平台原生跑不了的东西）】
+  · 新增 AuroraCompatLayer.cs（Windows）与 AuroraCrossCompat.cs（Linux / macOS / Android / iOS / 鸿蒙）：
+    主界面左侧栏新增「兼容层」入口（另存/文件宇宙也可直达「兼容层分析 / 运行」），真实探测本机 16+ 类运行时与虚拟机：
+    WSL2、WSA、ADB 设备桥、Android AVD、Hyper-V、VirtualBox、VMware、QEMU、Docker、Java、Node.js、Python、
+    Wasmtime、DOSBox，以及 Linux 端的 Waydroid / Flatpak / Snap / Wine、macOS 端的原生 open / Wine / QEMU。
+  · 目标不再只按扩展名只读解析，而是读取真实 magic bytes 与容器结构识别：
+    APK / XAPK / APKS / AAB（manifest、DEX、签名）、Linux ELF（架构/位数）、Mach-O / Fat、Windows PE、
+    DEB / RPM / AppImage / Flatpak / Snap、ISO / VHD / VHDX / VMDK / QCOW2 / IMG 镜像、IPA、JAR、PY、JS、WASM、DOS。
+  · 按目标真实类型生成可执行分派计划：APK → WSA/ADB/Waydroid/AVD；ELF/deb/rpm/sh → WSL2/Linux 原生/容器/虚拟机；
+    ISO/IMG/QCOW2 → Hyper-V/VirtualBox/VMware/QEMU；JAR/PY/JS/WASM → 本机语言运行时或内置 WebView；
+    macOS/iOS 包如实说明需 macOS 虚拟机与授权镜像。未就绪运行时只提供官方安装指引，绝不伪造执行按钮。
+  · 统一管理已探测到的 WSL 发行版、Hyper-V / VirtualBox / VMware 虚拟机与 ADB 设备实例，可图形化启动/关闭。
+  · 全部写操作二次确认；命令以参数数组直传不经 shell 拼接；系统核心路径禁止执行；不提权、不绕过 UAC、
+    不静默下载安装、不联网、不修改原文件；纯只读解析始终可用，执行日志实时回显并可随时停止。
+
+【W99 · 完整虚拟机工作台 + 兼容层性能升级】
+  · 新增 AuroraVmStudio.cs「完整虚拟机工作台 · VM Studio」：不只是挂载/启动已有实例，而是真正创建并管理完整客户机：
+    - 8 套性能自适应预设（Ubuntu / Debian / Windows 11 / VirtualBox Ubuntu & Windows / QEMU Linux / WSL2 Ubuntu / Android AVD）；
+    - Hyper-V 第 2 代完整客户机（New-VM + VHDX + 动态内存 + CPU + 默认交换机 + ISO 光驱 + 启动）；
+    - VirtualBox 完整客户机（createvm / modifyvm / createmedium / storagectl / storageattach / startvm）；
+    - QEMU qcow2 磁盘创建 + WHPX 硬件加速启动模板；WSL2 发行版纳管与导出备份；Android AVD 创建与启动；
+    - 实例全生命周期：启动 / 正常关机 / 强制关闭 / 保存状态 / 暂停 / 恢复 / 快照 / 查看快照 / 导出备份 / 调整内存 / 删除；
+    - 性能面板真实检测逻辑核、物理核、可用内存、空闲磁盘、Hyper-V / WHPX / BIOS 虚拟化加速，自动给出高/标准/轻量档位与推荐配置。
+  · 性能升级（解决探测慢、界面卡）：
+    - 运行时探测由串行 20+ 条外部命令改为 8 线程并行预热（Parallel.ForEach，单命令超时收紧至 1.4 秒），
+      探测结果进程内缓存 30 秒并持久化到 compat_runtimes.json（12 小时内二次启动秒开），UI 显示实际探测毫秒数；
+    - 兼容层视图、强探测、目标分析、虚拟机创建与控制全部改为 Task.Run 后台执行 + PostSafe 线程安全回推，
+      不再阻塞主界面 WebView 消息循环；
+    - 跨端 AuroraCrossCompat.cs 同步 6 线程并行预热与命令缓存；Linux/macOS 提供 QEMU/KVM/HVF/Waydroid 完整客户机命令模板，
+      移动端如实标注沙箱限制，不伪造按钮。
+  · 全部写操作二次确认，命令以参数数组直传不经 shell 拼接；不下载镜像、不提权、不绕过 UAC、不修改宿主系统。
+
+【W100 · 深度零空壳升级（应用中心真实内核 + 能力门控 + 跨端客户机）】
+  · 彻底消除跨端「静态说明页 / 点击只弹提示」空壳：新增 AuroraCrossAppHub.cs 真实实现应用中心 39 个本机动作，
+    覆盖系统检索与缓存清理、本机目录浏览/筛选/预览（同源 431 类只读文件宇宙）/目录监视、可见窗口枚举与激活、
+    进程列表/排序/筛选/定位/结束、本机资源采样、鼠标点击器、悬浮球与设置、扩展清单导入、离线 AI 助手与同源闹钟。
+  · 新增 AuroraCrossShellActions.cs 补全跨端缺失的顶层命令（标签/导航/收藏/稍后读/书签/剪贴板/设置持久化/
+    纯净另存 TXT·MD·HTML·副本·解析报告/课件转 PPTX/规则编辑/侧栏导入导出/无痕窗口/全屏等），
+    设置、书签、历史、标签与另存历史统一持久化到 shell_state.json，不再每次同步被重置。
+  · 新增 AuroraCrossVm.cs 真实 QEMU / qemu-img 客户机工作台（Linux /dev/kvm、macOS HVF）：
+    真正创建 qcow2 磁盘、启动/停止客户机、快照、查看快照、调整磁盘、删除，全部参数数组直传不经 shell；
+    未安装 QEMU 时仅呈现官方安装命令，不伪造执行按钮；移动沙箱隐藏创建按钮并如实标注。
+  · 深度体检 W100-deep：前后端同时核对「可见顶层入口 + 应用中心真实动作 + 内核引擎」，空壳数为 0；
+    本端确实不支持的能力通过 disabled 门控从菜单、命令面板、顶栏与侧栏中隐藏，界面上不存在可点击却无反应的按钮。
+
+【W101 · 界面语言范围扩大（三语 → 十二语种，原界面布局/图标/五入口不变）】
+  · 主界面内置离线十二语种词典（308 条文案 × 12 语种）：简体中文 / 繁體中文 / English / 日本語 / 한국어 /
+    Deutsch / Français / Español / Português / Русский / العربية / हिन्दी；不联网、不调用外部翻译服务。
+  · 设置中心与侧栏设置页新增「界面语言」下拉，选择后即时切换全部主界面文案（含动态面板、菜单、命令面板、
+    提示与占位符），并通过 setLanguage 命令写入本机配置：Windows 存 browser_data.json + Config.AppLanguage，
+    跨端存 shell_state.json；下次启动自动恢复所选语言。
+  · 经典套件同步扩至十二语种可选（Lang.Codes / AuroraI18n.Languages / 设置与开发者选项下拉 / 配置白名单），
+    新增九种语言在经典窗口诚实地回退英文译文，不出现空白或乱码。
+  · 深度体检升级 W101-i18n-deep：增加 languages=12 指标，setLanguage 纳入真实实现清单，可见空壳仍为 0。
